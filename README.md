@@ -2,9 +2,9 @@
 
 **Simiao Fei and Lin Huo** · Numerical code and data for *A quantum-rotor scaling limit for the loss of collective-spin revivals*.
 
-[Release v1.2.0](https://github.com/falsemail/collective-spin-revivals/releases/tag/v1.2.0) · [Download the reproducibility package](https://github.com/falsemail/collective-spin-revivals/releases/download/v1.2.0/reproducibility.zip) · [Full reproduction instructions](README_reproduce.md)
+[Release v1.2.1](https://github.com/falsemail/collective-spin-revivals/releases/tag/v1.2.1) · [Download the reproducibility package](https://github.com/falsemail/collective-spin-revivals/releases/download/v1.2.1/reproducibility.zip) · [Full reproduction instructions](README_reproduce.md)
 
-The package contains the Python calculations, input grids, numerical outputs and figures used in figures 1–3, table 1 and supplementary tables S1–S10. Version 1.2.0 includes the finite-size expansion coefficients, errors at each signed field, slope tests for three revivals, large-field comparisons and timing checks.
+The package contains the Python calculations, input grids, numerical outputs and figures used in figures 1–3, table 1 and supplementary tables S1–S10. Version 1.2.1 clarifies the title of figure 2(b) and uses the same 802 signed fields for the cutoff comparison in table 1 and section S3. All numerical results are unchanged from [v1.2.0](https://github.com/falsemail/collective-spin-revivals/releases/tag/v1.2.0).
 
 ## Quick check
 
@@ -27,7 +27,7 @@ On Linux, `sha256sum -c SHA256SUMS` also works. The table summary requires only 
 
 ## Citation and reuse
 
-S. Fei and L. Huo (2026), *Code and data for “A quantum-rotor scaling limit for the loss of collective-spin revivals”*, [version 1.2.0](https://github.com/falsemail/collective-spin-revivals/releases/tag/v1.2.0), GitHub.
+S. Fei and L. Huo (2026), *Code and data for “A quantum-rotor scaling limit for the loss of collective-spin revivals”*, [version 1.2.1](https://github.com/falsemail/collective-spin-revivals/releases/tag/v1.2.1), GitHub.
 
 The [earlier Zenodo release](https://doi.org/10.5281/zenodo.25157220) covers version 1.1.0. Use the versioned GitHub link above for this release.
 

@@ -1,6 +1,8 @@
 # Reproducing the collective-spin revival results
 
-**Version 1.2.0. Simiao Fei and Lin Huo, 2026.** This numerical release accompanies *A quantum-rotor scaling limit for the loss of collective-spin revivals*. The scripts evaluate the spin and rotor problems, generate Figures 1–3, and reproduce the numerical comparisons in Table 1 and Supplementary Tables S1–S10. The main manuscript and supplement are supplied separately.
+**Version 1.2.1. Simiao Fei and Lin Huo, 2026.** This numerical release accompanies *A quantum-rotor scaling limit for the loss of collective-spin revivals*. The scripts evaluate the spin and rotor problems, generate Figures 1–3, and reproduce the numerical comparisons in Table 1 and Supplementary Tables S1–S10. The main manuscript and supplement are supplied separately.
+
+Version 1.2.1 labels Figure 2(b) “First three revivals” and computes the cutoff change in Section S3 from the same 802 signed fields as Table 1. It retains all numerical results from version 1.2.0.
 
 Version 1.2.0 refines the field grid in Figure 1 and extends the Table 1 cutoff comparison to all 802 signed fields. It also adds the convergent coefficient sums of Appendix A.7, Tables S8–S10, the measurement and crossover checks, and a comparison between two numerical environments. The field-reversal asymmetry is denoted by $\mathcal{D}_1$ in Figure 1 and Table S7. Its CSV columns are `D1` and `D1_normalized`, respectively.
 
@@ -42,8 +44,8 @@ export OMP_NUM_THREADS=1
 mkdir -p verify
 .calc/bin/python paper2/reproduce.py --output verify/smoke
 .calc/bin/python revision/scripts/diagnostics.py
-.calc/bin/python revision/scripts/diagnostic_render.py
 .fig13/bin/python revision/scripts/response_analysis.py
+.calc/bin/python revision/scripts/diagnostic_render.py
 .calc/bin/python revision/scripts/platform_estimate.py
 .large/bin/python revision/scripts/large_k_asymptote.py
 .large/bin/python revision/scripts/r2_checks.py
@@ -75,7 +77,7 @@ The CSVs in these tables are under `revision/data/`. The revision programs are u
 
 Both panels use the same 401 magnitudes. The original grid has 81 magnitudes. The refinement samples 321 magnitudes from 8 through 16 at spacing 0.025. The two grids share only the endpoint 16. For each new magnitude, `response_analysis.py` uses parity to evaluate both signs from one eigensystem at each cutoff. It adds 128 guard modes and the fourth-order tail to calculations with 512 and 1024 retained modes. The script prints the sampled extrema for spacings 0.05 and 0.025 and compares the finer samples with straight segments on the logarithmic horizontal axis of panel (b).
 
-For Table 1, `summarize_table1.py` combines `diagnostic_rotor_cutoffs.csv` (162 signed fields) and `response_analysis_figure1_refinement.csv` (642 signed fields). It checks the repeated values at both signs of 16, retaining the original pair as in Figure 1. The largest absolute change between the corrected 512- and 1024-mode sums across the 802 distinct signed fields is 5.34328 × 10⁻¹².
+For Table 1 and Section S3, `summarize_table1.py` and `diagnostic_render.py` share the same grid merger. Run `response_analysis.py` before `diagnostic_render.py` when regenerating the CSVs. The merger combines `diagnostic_rotor_cutoffs.csv` (162 signed fields) and `response_analysis_figure1_refinement.csv` (642 signed fields). It checks the repeated values at both signs of 16, retaining the original pair as in Figure 1. The largest absolute change between the corrected 512- and 1024-mode sums across the 802 distinct signed fields is 5.34328 × 10⁻¹².
 
 ## Additional calculations in version 1.2.0
 
@@ -163,8 +165,8 @@ The earlier interpolation experiment is archived in `paper2/data/c_learning_v1/`
 
 Copyright © 2026 Simiao Fei and Lin Huo. The Python source, source snapshots and accompanying software documentation are available under the MIT License, including the large-field script. Include the copyright and permission notice with copies or substantial portions of the software. The full notice is in [LICENSES/MIT.txt](LICENSES/MIT.txt).
 
-The authors' numerical data and derived data products, including input and output tables (including the three large-field CSVs), spectra, numerical protocols, figure PDFs and generated table fragments, are available under Creative Commons Attribution 4.0 International. Credit Simiao Fei and Lin Huo, name the release, link the source record and license, and indicate changes. When citing this version, include the [GitHub release URL for v1.2.0](https://github.com/falsemail/collective-spin-revivals/releases/tag/v1.2.0). The license text is included in [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt). [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+The authors' numerical data and derived data products, including input and output tables (including the three large-field CSVs), spectra, numerical protocols, figure PDFs and generated table fragments, are available under Creative Commons Attribution 4.0 International. Credit Simiao Fei and Lin Huo, name the release, link the source record and license, and indicate changes. When citing this version, include the [GitHub release URL for v1.2.1](https://github.com/falsemail/collective-spin-revivals/releases/tag/v1.2.1). The license text is included in [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt). [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 
 Suggested attribution
 
-Simiao Fei and Lin Huo (2026), *A quantum-rotor scaling limit for the loss of collective-spin revivals — numerical reproducibility package*, version 1.2.0. Third-party dependencies are installed separately under their respective licenses.
+Simiao Fei and Lin Huo (2026), *A quantum-rotor scaling limit for the loss of collective-spin revivals — numerical reproducibility package*, version 1.2.1. Third-party dependencies are installed separately under their respective licenses.
