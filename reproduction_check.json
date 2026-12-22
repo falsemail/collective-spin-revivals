@@ -1,0 +1,72 @@
+{
+  "release": "1.0.0",
+  "procedure": "Freshly extracted scripts and supplied inputs; recomputed all revision analyses and historical numerical inputs.",
+  "diagnostic_runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mpmath": "1.3.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "diagnostic_matplotlib": "3.11.2",
+  "figures_1_and_3_runtime": {
+    "python": "3.8.6",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "matplotlib": "3.7.5"
+  },
+  "blas_threads": 1,
+  "independent_smoke_checks": 14,
+  "revision_csv_rows": {
+    "diagnostic_cutoff.csv": 12,
+    "diagnostic_dyson.csv": 24,
+    "diagnostic_figure2.csv": 90,
+    "diagnostic_high_precision.csv": 10,
+    "diagnostic_quadrature.csv": 6,
+    "diagnostic_rotor_cutoffs.csv": 324,
+    "response_analysis_B_slopes.csv": 28,
+    "response_analysis_asymmetry_small.csv": 12,
+    "response_analysis_crossover.csv": 12,
+    "response_analysis_figure1.csv": 81,
+    "response_analysis_fit_scores.csv": 16,
+    "response_analysis_fits.csv": 120,
+    "response_analysis_large_k.csv": 6,
+    "response_analysis_quartic.csv": 6,
+    "response_analysis_sectors.csv": 24,
+    "response_analysis_signed.csv": 70
+  },
+  "revision_csv_byte_identical": true,
+  "protocols_and_platform_example": "All content matched. The elapsed time was excluded from the diagnostic protocol comparison.",
+  "historical_csv_rows": {
+    "a_bulk_v1/results.csv": 336,
+    "b_rotor_v1/rotor_results.csv": 38,
+    "d_final_v1/high_precision.csv": 6,
+    "d_final_v1/cutoff_checks.csv": 12,
+    "d_final_v1/later_revivals.csv": 72,
+    "a_odd_response_v1/results.csv": 8,
+    "c_corrections_v1/validation.csv": 24,
+    "c_corrections_v1/test.csv": 24,
+    "c_corrections_v1/test_size_only.csv": 14,
+    "c_corrections_v1/independent_mass_checks.csv": 20,
+    "c_corrections_v1/train.csv": 56,
+    "c_corrections_v1/rotor_reference.csv": 76,
+    "c_learning_v1/test_metrics.csv": 8,
+    "c_learning_v1/training_coefficients.csv": 14,
+    "c_learning_v1/test_predictions.csv": 152,
+    "c_learning_v1/validation_metrics.csv": 16,
+    "e_curves_v1/rotor_curves.csv": 324,
+    "cartesian/tensor_checks.csv": 60
+  },
+  "historical_value_comparison": "Every entry matched, excluding elapsed seconds in archived timing columns.",
+  "matched_bulk_spectrum_arrays": 48,
+  "supplement_generated_table_fragment_count": 4,
+  "figure_comparison": {
+    "raster": "Poppler pdftoppm, PNG, scale-to 500 pixels",
+    "matched_pixel_digests": {
+      "figure1": "c9320538e2929bf36d177acf34c7b4abe7a3e83cadf9d440b9151bc47dbfe260",
+      "figure2": "8a94867d54c8e007d09078e840a4d2cdd42ba80eab00556172c67c3bc49ee6c7",
+      "figure3": "a1f7a97649e780052a686ca01d1e3b6f7dccb0d7c0b2f340d8eec7f0506bfd23"
+    }
+  },
+  "interpretation": "The exact matches describe this reproduction on the recorded platform. Floating-point residuals, cutoff differences and their inferred bounds can vary across math libraries and hardware. PDF creation timestamps can also differ."
+}

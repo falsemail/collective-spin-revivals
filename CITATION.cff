@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this version when using the numerical code or data."
+type: software
+title: "Code and data for A quantum-rotor scaling limit for the loss of collective-spin revivals"
+authors:
+  - family-names: Fei
+    given-names: Simiao
+    orcid: "https://orcid.org/0000-0002-3912-9923"
+  - family-names: Huo
+    given-names: Lin
+    orcid: "https://orcid.org/0000-0002-1776-9356"
+version: "1.2.0"
+date-released: "2026-12-22"
+repository-code: "https://github.com/falsemail/collective-spin-revivals"
+url: "https://github.com/falsemail/collective-spin-revivals/releases/tag/v1.2.0"
+license:
+  - MIT
+  - CC-BY-4.0
