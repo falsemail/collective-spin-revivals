@@ -1,6 +1,7 @@
 """Render Figure 2 and the numerical rows/values used in Tables S1--S3."""
 import argparse
 import csv
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -9,6 +10,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parent))
+from summarize_table1 import rotor_changes
 
 
 def read(folder, stem):
@@ -54,7 +57,7 @@ def plot_sweep(rows, path):
                       if row["N"]==n and row["revival"]==r) for n in sizes]
         axes[1].loglog(sizes, values, color=color, marker=marker, ms=4,
                        label=rf"$r={r}$")
-    axes[1].set(xlabel=r"$N$", ylabel="Maximum relative discrepancy", title="(b) Later revivals")
+    axes[1].set(xlabel=r"$N$", ylabel="Maximum relative discrepancy", title="(b) First three revivals")
     axes[1].legend(fontsize=8, loc="upper right")
     labels = ["1,500", "3,002", "6,000", "24,000", "96,000"]
     for axis in axes:
@@ -70,6 +73,10 @@ def main():
     parser.add_argument("--manuscript", type=Path, default=ROOT/"manuscript")
     parser.add_argument("--figure", type=Path, default=ROOT/"figures/figure2.pdf")
     args = parser.parse_args()
+    # Section S3 and Table 1 use the same 802 signed fields, including the refinement.
+    changes = rotor_changes(args.data)
+    if len(changes) != 802:
+        raise ValueError(f"Expected 802 signed fields for Figure 1, found {len(changes)}")
     args.manuscript.mkdir(parents=True, exist_ok=True)
     args.figure.parent.mkdir(parents=True, exist_ok=True)
     rows = read(args.data, "figure2")
@@ -101,13 +108,10 @@ def main():
     table_rows(args.manuscript/"diagnostic_rotor_table.tex",rp)
     dyson = read(args.data, "dyson")
     dvr = read(args.data, "quadrature")
-    def max_cutoff_change():
-        by_case = {(row["kappa"],row["cutoff"]):row["G_corrected"] for row in curves}
-        return max(abs(val-by_case[(k,512)]) for (k,c),val in by_case.items() if c==1024)
     macros = {"DvrError":max(row["absolute_discrepancy"] for row in dvr),
               "DvrGram":max(row["transform_orthogonality"] for row in dvr),
               "MpmathError":max(row["relative_error"] for row in hp),
-              "CurveCutoffChange":max_cutoff_change(),
+              "CurveCutoffChange":max(changes),
               "ReconError":max(row["reconstruction_difference"] for row in rows+cut),
               "WorstRelativeBound":max(row["relative_bound"] for row in rows)}
     for r, suffix in ((1,"One"),(2,"Two"),(3,"Three")):
